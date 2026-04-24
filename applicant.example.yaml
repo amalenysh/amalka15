@@ -1,0 +1,22 @@
+# Скопируйте в applicant.yaml и заполните своими данными.
+# Файл в .gitignore — в репозиторий не попадёт.
+
+first_name: IVAN
+last_name: IVANOV
+date_of_birth: 1990-01-15
+gender: M              # M / F
+nationality: RUS
+passport_number: "1234567890"
+passport_issue_date: 2020-01-01
+passport_expiry_date: 2030-01-01
+passport_issuing_authority: FMS
+email: ivan@example.com
+phone: "+79001234567"
+
+# Тип краткосрочной визы. Бот возьмёт первую подходящую из списка,
+# если на сайте видны такие категории.
+preferred_subcategories:
+  - Tourism
+  - Business
+  - Visit family or friends
+  - Short stay

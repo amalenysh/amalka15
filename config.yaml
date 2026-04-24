@@ -1,0 +1,53 @@
+vfs:
+  country_code: rus
+  mission_code: fra
+  base_url: https://visa.vfsglobal.com
+  login_url: https://visa.vfsglobal.com/rus/en/fra/login
+  dashboard_url: https://visa.vfsglobal.com/rus/en/fra/application-detail
+  center_name: Russia Visa Application Centre Moscow
+  visa_category_keywords:
+    - short stay
+    - short-stay
+    - short term
+
+targets:
+  - start: 2026-04-26
+    end: 2026-04-29
+  - start: 2026-05-03
+    end: 2026-06-05
+
+poll:
+  interval_seconds: 25
+  jitter_seconds: 15
+  max_per_hour: 140
+
+session:
+  keepalive_minutes: 8
+  relogin_after_minutes: 120
+  storage_state_path: state/storage_state.json
+
+booking:
+  auto_book: true
+  screenshot_on_error: true
+  screenshot_on_success: true
+
+# Селекторы — заполняются после первого запуска discover.py.
+# Оставьте пустыми, пока не верифицируете структуру страницы.
+selectors:
+  login_email: 'input[formcontrolname="username"]'
+  login_password: 'input[formcontrolname="password"]'
+  login_submit: 'button[type="submit"]'
+  schedule_appointment_btn: 'text=Start New Booking'
+  center_dropdown: '[formcontrolname="centerCode"]'
+  category_dropdown: '[formcontrolname="visaCategoryCode"]'
+  subcategory_dropdown: '[formcontrolname="visaSubCategoryCode"]'
+  continue_btn: 'button:has-text("Continue")'
+  calendar_day_available: '.mat-calendar-body-cell:not(.mat-calendar-body-disabled)'
+  time_slot_available: '.time-slot:not(.disabled)'
+  confirm_btn: 'button:has-text("Confirm")'
+
+endpoints:
+  # После discover.py впишите сюда реальный путь. Пример:
+  # availability: /api/v1/appointment/slot/availability
+  availability: ""
+  availability_method: POST
